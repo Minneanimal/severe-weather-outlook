@@ -71,6 +71,19 @@ Set these in your repo Actions secrets:
 - `CLOUDFLARE_R2_BUCKET_NAME`
 - `CLOUDFLARE_R2_ENDPOINT`
 
+## Temporarily disable scheduled runs
+
+You can disable all cron-triggered jobs without removing cron definitions.
+
+1. In GitHub, go to your repository settings.
+2. Open **Settings -> Secrets and variables -> Actions -> Variables**.
+3. Add repository variable `INGEST_SCHEDULE_ENABLED`.
+4. Set value to:
+   - `true` to allow scheduled runs
+   - `false` to skip scheduled runs
+
+Manual `workflow_dispatch` runs still work even when this variable is `false`.
+
 ## Local run
 
 1. Create `.env` from `.env.example` and fill values.
